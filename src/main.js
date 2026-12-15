@@ -31,15 +31,15 @@ const manifest = portrait ? portraitManifest : landscapeManifest;
 
 // No celular o texto fica no pé da tela e os produtos precisam ficar acima dele. No hero a subida
 // cresce conforme a tela visível encolhe (Safari com as barras), até o topo do frasco mais alto
-// encostar na barra de navegação. Medidas do filme PROVISÓRIO (fração da altura do quadro):
-// remedir em f_0000 do filme vertical quando ele mudar.
+// encostar na barra de navegação. Medidas em f_0000 do filme vertical (fração da altura do quadro):
+// remedir se ele mudar.
 const BASE_LIFT = 0;
-const PORTRAIT_GROUP = { top: 0.15, bottom: 0.54 };
+const PORTRAIT_GROUP = { top: 0.135, bottom: 0.587 };
 const LIFT_GAP = 12;
 
-// Centro horizontal dos produtos em cada imagem-chave (filme provisório: remedir com o definitivo).
+// Centro horizontal dos produtos em cada imagem-chave (o horizontal ainda é provisório: remedir).
 const LANDSCAPE_FOCUS = [0.69, 0.69, 0.66, 0.66, 0.66, 0.7];
-const PORTRAIT_FOCUS = [0.5, 0.5, 0.5, 0.5, 0.5, 0.5];
+const PORTRAIT_FOCUS = [0.475, 0.5, 0.5, 0.5, 0.5, 0.5];
 const PORTRAIT_LIFT = [BASE_LIFT, 0, 0, 0, 0, 0];
 
 function heroLift() {

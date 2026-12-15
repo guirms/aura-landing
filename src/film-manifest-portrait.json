@@ -1,15 +1,15 @@
 {
-  "count": 151,
+  "count": 991,
   "width": 900,
   "height": 1600,
-  "path": "frames-portrait/f_",
-  "ext": ".webp",
   "keys": [
     0,
-    30,
-    60,
-    90,
-    120,
-    150
-  ]
+    188,
+    374,
+    563,
+    755,
+    990
+  ],
+  "path": "frames-portrait/f_",
+  "ext": ".webp"
 }
