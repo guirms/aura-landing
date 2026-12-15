@@ -3,9 +3,12 @@
 Scroll-driven landing for **Aura Collection** (four body splashes, a body oil and a body cream), in the mould of
 `../jewel-sciences`. Planning notes, storyboard and prompts: `../../scopes/aura-scroll-landing/scope.md`.
 
-**Status (14/12/2026):** shop logic and three layout prototypes. There is no `index.html` and no film yet, so
-`npm run build` does not work until the layout is chosen.
+**Status (15/12/2026):** the page is built with layout A (fragrance selector + bag) over a **draft film** made from the
+product photos. The frames are not tracked: run `python ../../scopes/aura-scroll-landing/draft_film.py` after a fresh clone.
+Missing: the real film, the logo, favicon and og-image, the offer codes, the domain. The page is `noindex` until then.
 
+- `npm run build`, then `npx vite preview --port 4183` and `python ../../scopes/aura-scroll-landing/validate.py` (screens,
+  Chromium and WebKit, API up and down, contrast, bag link).
 - `npm run dev`, then `/layouts/a.html`, `b.html`, `c.html` (prices are examples; `?api=fail` shows the API down).
 - `npm test` covers the offer list, the bag, the subtotal and the checkout link.
 - `npm run check:offers` fails while any offer code is a placeholder or the Naxe API does not return it. Run before a deploy.
@@ -16,6 +19,8 @@ Scroll-driven landing for **Aura Collection** (four body splashes, a body oil an
 | `src/offers.js` | one `PublicOffer` call per product, in parallel; a failure hides only that price |
 | `src/bag.js` | quantities and subtotal (no subtotal if any price is missing) |
 | `src/checkout.js` | `offers=CODE-QTY,CODE-QTY` link with campaign params and affiliate |
+| `src/shop.js` | fragrance selector, live prices and the bag on the page |
+| `src/main.js` | film tied to the scroll (`data-key` anchors, focus and lift per scene) |
 | `src/film.js`, `scripts/extract_frames.py` | film player and frame extraction, copied from the Jewel landing |
 
 `public/fonts/tenor-sans-400.woff2` has its hinting removed: on Windows at normal density it turned "Óleo" into "Òleo".

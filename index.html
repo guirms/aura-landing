@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- Rascunho: tirar o noindex quando o filme, a logo e as ofertas de verdade entrarem. -->
+    <meta name="robots" content="noindex" />
+    <title>Aura Collection</title>
+    <meta name="description" content="Quatro body splashes, um óleo com brilho dourado e um creme de toque seco." />
+    <!-- Falta og:image, og:url e canonical: dependem do domínio e do filme final. Sem preço aqui:
+         a prévia do link não roda JS e ficaria com valor velho. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Aura Collection" />
+    <meta property="og:description" content="Quatro body splashes, um óleo com brilho dourado e um creme de toque seco." />
+    <meta name="theme-color" content="#fafaf9" />
+  </head>
+  <body>
+    <canvas id="film" aria-hidden="true"></canvas>
+    <div class="scrim" aria-hidden="true"></div>
+
+    <div class="veil" id="veil" aria-hidden="true">
+      <p>Aura Collection</p>
+      <span class="veil-track"><i id="veil-bar"></i></span>
+    </div>
+
+    <!-- A marca em texto é provisória até a logo chegar. -->
+    <nav class="nav" aria-label="Principal">
+      <a class="brand" href="#topo">Aura Collection</a>
+      <div class="links">
+        <a href="#auras">Body splash</a>
+        <a href="#oleo">Óleo</a>
+        <a href="#creme">Creme</a>
+      </div>
+      <a class="btn small" href="#comprar">Comprar</a>
+    </nav>
+
+    <!--
+      Cada cena chega à imagem-chave data-key do filme quando o topo dela encosta no topo da tela;
+      a altura da cena é o quanto de scroll o trecho seguinte do filme consome. O .stage gruda no
+      topo, então o texto fica parado enquanto a cena dele roda.
+    -->
+    <main>
+      <header class="scene hero" id="topo" data-key="0">
+        <div class="stage">
+          <div class="col">
+            <h1>Aura Collection</h1>
+            <p class="lead">Quatro body splashes, um óleo com brilho dourado e um creme de toque seco.</p>
+            <a class="btn" href="#comprar">Escolher a minha aura</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="scene" id="auras" data-key="1">
+        <div class="stage">
+          <div class="col reveal">
+            <h2>Qual é a sua aura?</h2>
+            <p>Quatro fragrâncias suaves para uma pele mais perfumada. Toque na sua para ver de perto.</p>
+            <div class="chips">
+              <a href="#comprar" data-pick="wish" style="--aura: 159, 179, 168"><i></i>Wish</a>
+              <a href="#comprar" data-pick="halo" style="--aura: 222, 194, 128"><i></i>Halo</a>
+              <a href="#comprar" data-pick="glam" style="--aura: 236, 156, 158"><i></i>Glam</a>
+              <a href="#comprar" data-pick="bliss" style="--aura: 166, 184, 214"><i></i>Bliss</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene tall" id="nevoa" data-key="2">
+        <div class="stage">
+          <div class="col reveal">
+            <h2>Uma névoa, e a sua aura aparece.</h2>
+            <p>Body splash de 210 ml, em quatro fragrâncias.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" id="oleo" data-key="3">
+        <div class="stage">
+          <div class="col reveal">
+            <h2 data-offer-name="glow">Óleo Corporal Glow</h2>
+            <p>Óleo hidratante com partículas de brilho dourado. Agite antes de usar.</p>
+            <p class="line"><span>100 ml</span><span class="price" data-price="glow"></span></p>
+            <div data-buy="glow"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" id="creme" data-key="4">
+        <div class="stage">
+          <div class="col reveal">
+            <h2 data-offer-name="creme">Creme Corporal Hidratante</h2>
+            <p>Gel creme hidratante e nutritivo. Toque seco, pele perfumada.</p>
+            <p class="line"><span>200 g</span><span class="price" data-price="creme"></span></p>
+            <div data-buy="creme"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene rest" id="linha" data-key="5">
+        <div class="stage">
+          <div class="col reveal">
+            <h2>A linha completa</h2>
+            <p>Leve um, combine dois ou fique com todos. Tudo vai no mesmo pedido.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- A loja (layout A): faixa opaca por cima do filme. A luz dela segue a fragrância escolhida. -->
+      <section class="shop" id="comprar" aria-labelledby="shop-title">
+        <div class="pick">
+          <h2 id="shop-title">Escolha a sua aura</h2>
+          <div class="names" role="radiogroup" aria-label="Fragrância do body splash" id="names"></div>
+          <p class="claim" id="chosen-claim"></p>
+          <p class="line"><span id="chosen-size"></span><span class="price" id="chosen-price"></span></p>
+          <div id="chosen-buy"></div>
+        </div>
+        <figure class="glow" id="chosen-photo"></figure>
+        <div class="others">
+          <article style="--aura: 233, 190, 92">
+            <figure class="glow"><img src="/products/glow.webp" width="800" height="1052" alt="Óleo Corporal Glow" loading="lazy" /></figure>
+            <div>
+              <h3 data-offer-name="glow">Óleo Corporal Glow</h3>
+              <p class="claim">Óleo hidratante com partículas de brilho dourado. Agite antes de usar.</p>
+              <p class="line"><span>100 ml</span><span class="price" data-price="glow"></span></p>
+              <div data-buy="glow"></div>
+            </div>
+          </article>
+          <article style="--aura: 214, 209, 199">
+            <figure class="glow"><img src="/products/creme.webp" width="800" height="1052" alt="Creme Corporal Hidratante" loading="lazy" /></figure>
+            <div>
+              <h3 data-offer-name="creme">Creme Corporal Hidratante</h3>
+              <p class="claim">Gel creme hidratante e nutritivo. Toque seco, pele perfumada.</p>
+              <p class="line"><span>200 g</span><span class="price" data-price="creme"></span></p>
+              <div data-buy="creme"></div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p class="foot-brand">Aura Collection</p>
+      <p>Frete e prazo calculados no checkout. Pagamento seguro pela Naxe.</p>
+      <p>© 2026 Aura Collection. Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- Aparece quando há algo na sacola e acompanha a rolagem. -->
+    <aside class="bag" id="bag" aria-label="Sacola" hidden>
+      <p class="bag-items" id="bag-items" aria-live="polite"></p>
+      <p class="bag-total" id="bag-total"></p>
+      <a class="btn" id="bag-go" href="#comprar">Finalizar compra</a>
+    </aside>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

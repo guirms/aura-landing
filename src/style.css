@@ -1,0 +1,192 @@
+/* Fontes servidas pelo próprio site, um arquivo por peso (ver public/fonts/LICENSE.md). */
+@font-face { font-family: "Manrope"; src: url("/fonts/manrope-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("/fonts/manrope-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Tenor Sans"; src: url("/fonts/tenor-sans-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+/* Cores tiradas das embalagens: branco de estúdio, o preto do "COLLECTION" e o dourado da marca.
+   A única cor forte da página é a --aura, a luz da fragrância escolhida. */
+:root {
+  --bg: #fafaf9;
+  --scrim: 250, 250, 249;
+  --ink: #1d1b1a;
+  --soft: #55504c;
+  --gold: #785710; /* dourado do rótulo, fechado para texto sobre o branco */
+  --rule: rgba(29, 27, 26, 0.18);
+  --aura: 236, 156, 158;
+  --font: "Manrope", "Helvetica Neue", Arial, sans-serif;
+  --display: "Tenor Sans", "Manrope", sans-serif;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --side: clamp(1.25rem, 5vw, 5rem);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--bg); }
+/* Com a sacola aberta, o foco do teclado não para atrás dela. */
+html:has(.has-bag) { scroll-padding: 5rem 0 7rem; }
+body { color: var(--ink); font: 400 1.0625rem/1.55 var(--font); font-synthesis: none; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.08; text-wrap: balance; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+img { display: block; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* ── filme ── */
+#film { position: fixed; inset: 0; z-index: 0; display: block; width: 100%; height: 100lvh; background: var(--bg); pointer-events: none; }
+.scrim { position: fixed; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(var(--scrim), 0.9), rgba(var(--scrim), 0.7) 32%, rgba(var(--scrim), 0) 56%); }
+
+.veil { position: fixed; inset: 0; z-index: 60; display: grid; place-content: center; justify-items: center; gap: 1.4rem; background: var(--bg); transition: opacity 0.6s var(--ease), visibility 0.6s; }
+.veil.gone { opacity: 0; visibility: hidden; }
+.veil p { font: 400 1.9rem/1 var(--display); }
+.veil-track { width: min(220px, 55vw); height: 2px; background: var(--rule); overflow: hidden; }
+/* As quatro auras carregam a página. */
+.veil-track i { display: block; height: 100%; background: linear-gradient(90deg, #9fb3a8, #dec280, #ec9c9e, #a6b8d6); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.4s var(--ease); }
+
+/* ── navegação ── */
+.nav { position: fixed; inset: 0 0 auto; z-index: 40; display: flex; align-items: center; gap: 2rem; padding: calc(0.8rem + env(safe-area-inset-top, 0px)) var(--side) 0.8rem; transition: background 0.4s, box-shadow 0.4s; }
+.scrolled .nav { background: rgba(var(--scrim), 0.86); backdrop-filter: blur(16px); box-shadow: 0 1px 0 var(--rule); }
+.brand { font: 400 1.25rem/1 var(--display); white-space: nowrap; }
+.links { display: flex; gap: 1.8rem; margin-left: auto; font-size: 0.95rem; }
+.links a { padding: 0.6rem 0; }
+.links a:hover { color: var(--gold); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 1.6rem; border-radius: 6px; background: var(--ink); color: #fff; font-weight: 500; white-space: nowrap; transition: background 0.3s; }
+/* Só com mouse: no toque o :hover fica preso no último botão tocado. */
+@media (hover: hover) { .btn:hover { background: #45403d; } }
+.btn.small { min-height: 44px; padding: 0 1.2rem; font-size: 0.95rem; }
+
+/* ── cenas ── */
+main, .foot { position: relative; z-index: 2; }
+.scene { min-height: 170svh; padding: 0 var(--side); }
+.scene.tall { min-height: 210svh; } /* cena mais alta = trecho do filme mais lento */
+.scene.rest { min-height: 125svh; }
+.stage { position: sticky; top: 0; min-height: 100svh; display: flex; align-items: center; padding: 6rem 0 4rem; }
+.col { max-width: 31rem; }
+.col h1 { font-size: clamp(3.4rem, 7vw, 7rem); line-height: 0.98; margin: 0 0 1.4rem -0.04em; }
+.col h2 { font-size: clamp(2.2rem, 3.9vw, 3.8rem); margin-bottom: 1.1rem; }
+.col p { max-width: 27em; }
+.lead { font-size: 1.2rem; }
+.col > .btn, .col [data-buy] { margin-top: 1.6rem; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.6rem; }
+.chips a { display: flex; align-items: center; gap: 0.6rem; min-height: 48px; padding: 0 1.1rem; border-radius: 6px; background: rgba(255, 255, 255, 0.75); box-shadow: inset 0 0 0 1px var(--rule); font: 400 1.2rem/1 var(--display); transition: background 0.3s; }
+.chips a:hover { background: rgba(var(--aura), 0.5); }
+.chips i, .names i { flex: none; width: 0.9rem; height: 0.9rem; border-radius: 50%; background: rgb(var(--aura)); }
+
+/* ── preço e quantidade ── */
+.line { display: flex; align-items: baseline; gap: 1rem; margin-top: 1rem; color: var(--soft); }
+.price { font: 400 1.5rem/1.1 var(--display); color: var(--ink); white-space: nowrap; }
+/* O preço vem da Naxe (offers.js). Esperando: um traço animado. Sem resposta: some, em vez de
+   mostrar um valor que pode estar velho. */
+.price[data-state="loading"] { width: 5.4rem; height: 0.8em; border-radius: 4px; background: linear-gradient(90deg, rgba(29, 27, 26, 0.08) 20%, rgba(29, 27, 26, 0.2) 50%, rgba(29, 27, 26, 0.08) 80%) 0 0 / 200% 100%; animation: wait 1.4s linear infinite; }
+.price[data-state="unavailable"] { display: none; }
+@keyframes wait { to { background-position: -200% 0; } }
+[data-buy] { min-height: 52px; }
+.qty { display: none; align-items: center; width: max-content; border-radius: 6px; background: rgba(255, 255, 255, 0.6); box-shadow: inset 0 0 0 1px var(--ink); }
+.qty button { width: 52px; height: 52px; font-size: 1.3rem; }
+.qty button:disabled { opacity: 0.3; cursor: default; }
+.qty output { min-width: 2ch; text-align: center; font: 400 1.25rem/1 var(--display); }
+[data-buy].in .add { display: none; }
+[data-buy].in .qty { display: flex; }
+
+/* ── loja (layout A) ── */
+.shop {
+  display: grid; grid-template-columns: minmax(16rem, 1fr) minmax(0, 1.2fr) minmax(20rem, 1.1fr); gap: 2.5rem; align-items: center;
+  min-height: 100svh; padding: 6rem max(var(--side), calc((100vw - 84rem) / 2)) 8rem;
+  background: radial-gradient(70rem 48rem at 48% 44%, rgba(var(--aura), 0.55), rgba(var(--aura), 0.14) 55%, transparent 82%), var(--bg);
+}
+.shop h2 { font-size: 1.4rem; color: var(--gold); margin-bottom: 1.2rem; }
+.names button { display: flex; align-items: center; gap: 0.9rem; padding: 0.12rem 0; font: 400 clamp(2.9rem, 4.5vw, 4.5rem)/1.08 var(--display); color: rgba(29, 27, 26, 0.6); transition: color 0.3s; }
+.names i { margin-left: -1.8rem; transform: scale(0); transition: transform 0.3s; }
+.names button:hover, .names [aria-checked="true"] { color: var(--ink); }
+.claim { max-width: 32ch; color: var(--soft); }
+.pick .claim { margin-top: 1.4rem; }
+.shop [data-buy], #chosen-buy { margin-top: 1rem; }
+
+/* A foto some na luz em vez de virar um retângulo: multiplica sobre a cor da fragrância. */
+/* --cut: onde o recorte lateral da foto começa, rente ao produto (o tubo é mais largo). */
+.glow { --cut: 21%; position: relative; background: radial-gradient(closest-side, rgba(var(--aura), 0.6), transparent); }
+.glow img {
+  position: absolute; top: 0; left: 50%; width: auto; height: 100%; transform: translateX(-50%); mix-blend-mode: multiply; filter: brightness(1.14);
+  -webkit-mask-image: linear-gradient(90deg, transparent var(--cut), #000 calc(var(--cut) + 9%), #000 calc(91% - var(--cut)), transparent calc(100% - var(--cut))), linear-gradient(transparent, #000 7%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent var(--cut), #000 calc(var(--cut) + 9%), #000 calc(91% - var(--cut)), transparent calc(100% - var(--cut))), linear-gradient(transparent, #000 7%, #000 88%, transparent);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+.others article:last-child .glow { --cut: 14%; }
+#chosen-photo { height: min(76svh, 46rem); margin: 0 -2rem; }
+#chosen-photo img { opacity: 0; visibility: hidden; transition: opacity 0.5s, visibility 0.5s; }
+#chosen-photo .on { opacity: 1; visibility: visible; }
+.others { display: grid; gap: 2rem; }
+.others article { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1.3rem; align-items: center; }
+.others .glow { height: 15rem; }
+.others h3 { font-size: 1.45rem; margin-bottom: 0.4rem; }
+.others .claim { font-size: 0.95rem; }
+.others .line { margin-top: 0.5rem; }
+.others .price { font-size: 1.35rem; }
+
+/* ── sacola ── */
+.bag { position: fixed; left: 50%; bottom: calc(1.2rem + env(safe-area-inset-bottom, 0px)); z-index: 45; transform: translateX(-50%); display: flex; align-items: center; gap: 1.5rem; width: min(52rem, calc(100vw - 2rem)); padding: 0.6rem 0.6rem 0.6rem 1.5rem; border-radius: 10px; background: #fff; box-shadow: 0 18px 50px -18px rgba(29, 27, 26, 0.4), 0 0 0 1px rgba(29, 27, 26, 0.08); }
+.bag[hidden] { display: none; }
+.bag-items { flex: 1; min-width: 0; }
+.bag-total { font: 400 1.45rem/1.1 var(--display); white-space: nowrap; }
+
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.6rem 2.5rem; padding: 2.5rem var(--side); background: var(--bg); border-top: 1px solid var(--rule); color: var(--soft); font-size: 0.92rem; }
+.foot-brand { font: 400 1.2rem/1.2 var(--display); color: var(--ink); }
+.has-bag .foot { padding-bottom: 8rem; }
+
+/* O texto de cada cena entra uma vez, junto com o filme. */
+.reveal { opacity: 0; transition: opacity 0.8s var(--ease); }
+.reveal.in { opacity: 1; }
+
+/* ── tela em pé (celular) ── */
+@media (max-aspect-ratio: 85/100) {
+  .scrim { display: none; }
+  .links { display: none; }
+  .nav { justify-content: space-between; }
+  .stage { --foot: 1.8rem; align-items: flex-end; padding: 5rem 0 var(--foot); }
+  /* Com a sacola aberta, o texto da cena sobe para não ficar atrás dela. */
+  .has-bag .stage { --foot: calc(6.6rem + env(safe-area-inset-bottom, 0px)); }
+  .col { position: relative; isolation: isolate; width: 100%; max-width: none; }
+  /* Véu branco atrás do texto, que anda junto com ele: contraste garantido se um produto descer.
+     Desce só até o pé do .stage: mais que isso ele cobre o topo da seção seguinte. */
+  .col::before { content: ""; position: absolute; z-index: -1; inset: -3rem calc(var(--side) * -1) calc(var(--foot) * -1); background: linear-gradient(rgba(var(--scrim), 0), rgba(var(--scrim), 0.92) 3rem); pointer-events: none; }
+  .hero .col::before { top: -1.2rem; background: linear-gradient(rgba(var(--scrim), 0), rgba(var(--scrim), 0.92) 1.2rem); }
+  .col h1 { font-size: clamp(2.9rem, 14.5vw, 4.2rem); margin-bottom: 0.8rem; }
+  .col h2 { font-size: clamp(1.9rem, 8.4vw, 2.6rem); margin-bottom: 0.7rem; }
+  .lead { font-size: 1.06rem; }
+  .col > .btn, .col [data-buy] { margin-top: 1.1rem; }
+  .col .btn { width: 100%; }
+  .chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4rem; margin-top: 1.1rem; }
+  .chips a { justify-content: center; gap: 0.4rem; padding: 0; font-size: 1.06rem; }
+  .chips i { width: 0.7rem; height: 0.7rem; }
+
+  .shop { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 5.2rem var(--side) 3rem; background: radial-gradient(34rem 30rem at 50% 17rem, rgba(var(--aura), 0.6), rgba(var(--aura), 0.16) 60%, transparent 90%), var(--bg); }
+  .has-bag .shop { padding-bottom: 2rem; }
+  .pick { display: contents; }
+  .shop h2 { font-size: 2rem; color: var(--ink); text-align: center; margin: 0 0 0.4rem; }
+  #chosen-photo { order: 1; flex: none; height: min(30svh, 20rem); margin: 0; }
+  .names { order: 2; display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 0.5rem; }
+  .names button { flex-direction: column; justify-content: center; gap: 0.45rem; min-height: 64px; font-size: 1.4rem; color: var(--soft); }
+  .names i { width: 1.15rem; height: 1.15rem; margin: 0; transform: none; }
+  .names [aria-checked="true"] i { box-shadow: 0 0 0 3px var(--bg), 0 0 0 4.5px var(--ink); }
+  .claim { max-width: none; }
+  .pick .claim { order: 3; margin-top: 0.8rem; }
+  .pick .line { order: 4; justify-content: space-between; margin-top: 0.4rem; }
+  #chosen-buy { order: 5; }
+  #chosen-buy .btn { width: 100%; }
+  .others { order: 6; margin-top: 3rem; }
+  .others article { grid-template-columns: 7.5rem 1fr; gap: 1rem; }
+  .others .glow { height: 13rem; }
+
+  .bag { display: grid; grid-template-columns: 1fr auto; gap: 0.1rem 1rem; bottom: calc(0.7rem + env(safe-area-inset-bottom, 0px)); width: calc(100vw - 1.4rem); padding: 0.6rem 0.6rem 0.6rem 1rem; }
+  .bag-items { font-size: 0.9rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .bag-total { grid-row: 2; }
+  .bag-total:empty { display: none; }
+  .bag .btn { grid-column: 2; grid-row: 1 / 3; }
+  .has-bag .foot { padding-bottom: 7.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transition: none; }
+  .price[data-state="loading"] { animation: none; }
+  #chosen-photo img { transition: none; }
+}
