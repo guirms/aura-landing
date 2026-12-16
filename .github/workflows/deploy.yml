@@ -1,0 +1,45 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  # S3 + CloudFront na conta da Naxe (us-east-1), como a landing da Jewel. Sem chave da AWS guardada:
+  # o token OIDC do GitHub vira a role de deploy, que só confia no ambiente "production" deste repo
+  # (sub = repo:...:environment:production; o ambiente só aceita a main) e só escreve no bucket e
+  # invalida a distribuição do site. Trocar o nome do ambiente quebra.
+  # Bucket, distribuição, role e endereço ficam nas variáveis do ambiente "production" (não são
+  # segredo): S3_BUCKET, DISTRIBUTION_ID, AWS_ROLE_ARN e SITE_URL.
+  aws:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    environment:
+      name: production
+      url: ${{ vars.SITE_URL }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      # Barra o deploy enquanto houver código PROVISORIO_* ou oferta que a API da Naxe não devolve.
+      - run: npm run check:offers
+      - run: npm run build
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: us-east-1
+      - run: sh scripts/deploy.sh
+        env:
+          S3_BUCKET: ${{ vars.S3_BUCKET }}
+          DISTRIBUTION_ID: ${{ vars.DISTRIBUTION_ID }}
