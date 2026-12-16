@@ -41,7 +41,9 @@ const LIFT_GAP = 12;
 // Centro horizontal dos produtos em cada imagem-chave (o horizontal ainda é provisório: remedir).
 const LANDSCAPE_FOCUS = [0.69, 0.69, 0.66, 0.66, 0.66, 0.7];
 const PORTRAIT_FOCUS = [0.475, 0.5, 0.5, 0.5, 0.5, 0.5];
-const PORTRAIT_LIFT = [BASE_LIFT, 0, 0, 0, 0, 0];
+// No Glam o quadro desce o que a tela permitir (o filme limita no topo): a tampa sobe ao abrir
+// e, nos celulares mais baixos, sumiria atrás da barra.
+const PORTRAIT_LIFT = [BASE_LIFT, 0, -0.06, 0, 0, 0];
 
 function heroLift() {
   const rect = canvas.getBoundingClientRect();

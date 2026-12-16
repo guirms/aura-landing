@@ -248,7 +248,8 @@ export class Film {
     const w = Math.round(bitmap.width * scale);
     const h = Math.round(bitmap.height * scale);
     const x = Math.min(0, Math.max(cw - w, this.productX * cw - this.atKeys(this.focus, index) * w));
-    const y = Math.round((ch - h) / 2 - this.atKeys(this.lift, index) * ch);
+    // Lift negativo desce o quadro, mas nunca abre uma faixa vazia no topo.
+    const y = Math.min(0, Math.round((ch - h) / 2 - this.atKeys(this.lift, index) * ch));
     this.ctx.drawImage(bitmap, Math.round(x), y, w, h);
     if (y + h < ch) this.fadeBottom(y + h);
   }

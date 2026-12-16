@@ -144,6 +144,9 @@ main, .foot { position: relative; z-index: 2; }
 /* ── tela em pé (celular) ── */
 @media (max-aspect-ratio: 85/100) {
   .scrim { display: none; }
+  /* No filme vertical os produtos abrem nestas duas cenas: mais rolagem para girar, abrir e borrifar com calma. */
+  #nevoa { min-height: 420svh; }
+  #creme { min-height: 360svh; }
   .links { display: none; }
   .nav { justify-content: space-between; }
   .stage { --foot: 1.8rem; align-items: flex-end; padding: 5rem 0 var(--foot); }

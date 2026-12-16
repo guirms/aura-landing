@@ -4,7 +4,7 @@ Scroll-driven landing for **Aura Collection** (four body splashes, a body oil an
 `../jewel-sciences`. Planning notes, storyboard and prompts: `../../scopes/aura-scroll-landing/scope.md`.
 
 **Status (15/12/2026):** the page is built with layout A (fragrance selector + bag) over the real **vertical film**
-(phones, tracked, rebuilt with `npm run frames:portrait`) and a **draft horizontal film** made from the product photos (not tracked:
+(phones, tracked, rebuilt with `npm run frames:portrait`; Glam spins, opens and sprays, the cream tube opens and pours) and a **draft horizontal film** made from the product photos (not tracked:
 run `python ../../scopes/aura-scroll-landing/draft_film.py` after a fresh clone). Missing: the real horizontal film, the offer codes, the domain. The page is `noindex` until then.
 
 - `npm run build`, then `npx vite preview --port 4183` and `python ../../scopes/aura-scroll-landing/validate.py` (screens,

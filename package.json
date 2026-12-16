@@ -7,8 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "frames:portrait": "python -I scripts/extract_frames.py ../../scopes/aura-scroll-landing/clips-vertical-fixed --trim 0.008 --width 900 --quality 75 --out public/frames-portrait --manifest src/film-manifest-portrait.json",
-    "export:portrait": "python -I scripts/extract_frames.py ../../scopes/aura-scroll-landing/clips-vertical-fixed --trim 0.008 --mp4-only --mp4 ../../scopes/aura-scroll-landing/export/aura-collection-film-9x16.mp4",
+    "frames:portrait": "python -I scripts/extract_frames.py ../../scopes/aura-scroll-landing/clips-vertical-open --trim 0.008 --extra-key 342 --width 900 --quality 75 --out public/frames-portrait --manifest src/film-manifest-portrait.json",
+    "export:portrait": "python -I scripts/extract_frames.py ../../scopes/aura-scroll-landing/clips-vertical-open --trim 0.008 --mp4-only --mp4 ../../scopes/aura-scroll-landing/export/aura-collection-film-9x16.mp4",
     "test": "node --test",
     "check:offers": "node scripts/check-offers.mjs"
   },
