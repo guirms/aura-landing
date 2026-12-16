@@ -1,5 +1,3 @@
 node_modules/
 dist/
 __pycache__/
-# Draft horizontal film (photos, no AI): rebuilt by ../../scopes/aura-scroll-landing/draft_film.py. Track the real frames instead.
-public/frames/
