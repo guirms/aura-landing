@@ -112,7 +112,7 @@ main, .foot { position: relative; z-index: 2; }
 /* Produto recortado (fundo transparente, sombra na própria imagem) sobre a luz da fragrância. */
 .glow { position: relative; background: radial-gradient(closest-side, rgba(var(--aura), 0.6), transparent); }
 .glow img { position: absolute; top: 0; left: 50%; width: auto; max-width: none; height: 100%; transform: translateX(-50%); filter: brightness(1.06); }
-#chosen-photo { height: min(76svh, 46rem); margin: 0 -2rem; }
+#chosen-photo { height: min(76svh, 46rem); margin: 0 -2rem; overflow-x: clip; }
 #chosen-photo img { opacity: 0; visibility: hidden; transition: opacity 0.5s, visibility 0.5s; }
 #chosen-photo .on { opacity: 1; visibility: visible; }
 .others { display: grid; gap: 2rem; }
@@ -136,6 +136,17 @@ main, .foot { position: relative; z-index: 2; }
 /* O texto de cada cena entra uma vez, junto com o filme. */
 .reveal { opacity: 0; transition: opacity 0.8s var(--ease); }
 .reveal.in { opacity: 1; }
+
+/* ── janela estreita que não é celular (tablet deitado, janela dividida) ── */
+@media (max-width: 64rem) and (min-aspect-ratio: 85/100) {
+  .scene .col { max-width: 45vw; }
+  .shop { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem 1.5rem; }
+  #chosen-photo { height: min(64svh, 40rem); margin: 0; }
+  .others { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+  .others article { grid-template-columns: 7rem minmax(0, 1fr); gap: 1rem; }
+  .others .glow { height: 12rem; }
+  .others .btn { padding: 0 1rem; }
+}
 
 /* ── tela em pé (celular) ── */
 @media (max-aspect-ratio: 85/100) {

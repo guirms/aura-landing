@@ -279,7 +279,10 @@ export class Film {
     this.canvas.height = Math.round(h * k);
     this.ctx.imageSmoothingEnabled = true;
     this.ctx.imageSmoothingQuality = "high";
-    this.productX = rect.width / Math.max(1, rect.height) < 0.85 ? 0.5 : 0.62;
+    // No horizontal, o grupo de produtos vai o mais à direita que couber (ele ocupa 0,21 do quadro
+    // para cada lado do centro), para deixar a esquerda livre para o texto.
+    const drawn = Math.max(1, (rect.height * this.manifest.width) / this.manifest.height / Math.max(1, rect.width));
+    this.productX = rect.width / Math.max(1, rect.height) < 0.85 ? 0.5 : Math.min(0.74, Math.max(0.6, 0.98 - 0.21 * drawn));
     if (this.lastDrawn) this.paint(this.lastDrawn, this.lastIndex);
   }
 }
