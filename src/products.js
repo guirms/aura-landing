@@ -3,13 +3,13 @@
 // O preço não fica aqui de propósito: ele vem da API (offers.js) e some se ela não responder.
 // As promessas são só as que estão impressas no rótulo de cada produto.
 //
-// Os códigos PROVISORIO_* não existem na Naxe (a rota responde 404 e o preço fica escondido).
-// Trocar pelos reais quando a conta do lojista existir; `npm run check:offers` barra o que faltar.
+// Códigos das ofertas "Preço base" da conta Aura Collection na Naxe (criadas em 16/12/2026).
+// PROVISORIO_* não existe na Naxe (a rota responde 404 e o preço some); `npm run check:offers` barra.
 // Um código nunca pode ter vírgula nem hífen: são os separadores da lista offers= do checkout.
 export const PRODUCTS = [
   {
     id: "wish",
-    offer: "PROVISORIO_WISH",
+    offer: "VIOOSN",
     family: "splash",
     name: "Body Splash Wish",
     short: "Wish",
@@ -20,7 +20,7 @@ export const PRODUCTS = [
   },
   {
     id: "halo",
-    offer: "PROVISORIO_HALO",
+    offer: "kWR80H",
     family: "splash",
     name: "Body Splash Halo",
     short: "Halo",
@@ -31,7 +31,7 @@ export const PRODUCTS = [
   },
   {
     id: "glam",
-    offer: "PROVISORIO_GLAM",
+    offer: "GEibAw",
     family: "splash",
     name: "Body Splash Glam",
     short: "Glam",
@@ -42,7 +42,7 @@ export const PRODUCTS = [
   },
   {
     id: "bliss",
-    offer: "PROVISORIO_BLISS",
+    offer: "7jX8KF",
     family: "splash",
     name: "Body Splash Bliss",
     short: "Bliss",
@@ -53,7 +53,7 @@ export const PRODUCTS = [
   },
   {
     id: "glow",
-    offer: "PROVISORIO_GLOW",
+    offer: "vm6f5J",
     family: "oleo",
     name: "Óleo Corporal Glow",
     short: "Óleo Glow",
@@ -64,7 +64,7 @@ export const PRODUCTS = [
   },
   {
     id: "creme",
-    offer: "PROVISORIO_CREME",
+    offer: "iz4pFt",
     family: "creme",
     name: "Creme Corporal Hidratante",
     short: "Creme",
