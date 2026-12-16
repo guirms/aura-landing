@@ -75,6 +75,7 @@ export const PRODUCTS = [
   },
 ];
 
+// Só para o protótipo do layout C (layouts/), que não foi escolhido: a página não mostra kit.
 // Kit da Naxe: um produto com preço próprio que junta outros e baixa o estoque de cada um.
 // A composição é fixa, então "um splash à escolha + óleo + creme" seriam quatro kits.
 export const KIT = {
