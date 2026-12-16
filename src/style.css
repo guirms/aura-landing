@@ -28,6 +28,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.08; t
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 img { display: block; }
+[src$="logo.svg"] { height: auto; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
 /* ── filme ── */
@@ -36,7 +37,7 @@ img { display: block; }
 
 .veil { position: fixed; inset: 0; z-index: 60; display: grid; place-content: center; justify-items: center; gap: 1.4rem; background: var(--bg); transition: opacity 0.6s var(--ease), visibility 0.6s; }
 .veil.gone { opacity: 0; visibility: hidden; }
-.veil p { font: 400 1.9rem/1 var(--display); }
+.veil img { width: 12rem; }
 .veil-track { width: min(220px, 55vw); height: 2px; background: var(--rule); overflow: hidden; }
 /* As quatro auras carregam a página. */
 .veil-track i { display: block; height: 100%; background: linear-gradient(90deg, #9fb3a8, #dec280, #ec9c9e, #a6b8d6); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.4s var(--ease); }
@@ -44,7 +45,9 @@ img { display: block; }
 /* ── navegação ── */
 .nav { position: fixed; inset: 0 0 auto; z-index: 40; display: flex; align-items: center; gap: 2rem; padding: calc(0.8rem + env(safe-area-inset-top, 0px)) var(--side) 0.8rem; transition: background 0.4s, box-shadow 0.4s; }
 .scrolled .nav { background: rgba(var(--scrim), 0.86); backdrop-filter: blur(16px); box-shadow: 0 1px 0 var(--rule); }
-.brand { font: 400 1.25rem/1 var(--display); white-space: nowrap; }
+.brand { flex: none; opacity: 0; visibility: hidden; transition: opacity 0.4s var(--ease), visibility 0.4s; }
+.past-hero .brand { opacity: 1; visibility: visible; }
+.brand img { width: 6.6rem; }
 .links { display: flex; gap: 1.8rem; margin-left: auto; font-size: 0.95rem; }
 .links a { padding: 0.6rem 0; }
 .links a:hover { color: var(--gold); }
@@ -61,7 +64,8 @@ main, .foot { position: relative; z-index: 2; }
 .scene.rest { min-height: 125svh; }
 .stage { position: sticky; top: 0; min-height: 100svh; display: flex; align-items: center; padding: 6rem 0 4rem; }
 .col { max-width: 31rem; }
-.col h1 { font-size: clamp(3.4rem, 7vw, 7rem); line-height: 0.98; margin: 0 0 1.4rem -0.04em; }
+.col h1 { margin: 0 0 1.8rem; }
+.col h1 img { width: clamp(20rem, 33vw, 31rem); max-width: 100%; }
 .col h2 { font-size: clamp(2.2rem, 3.9vw, 3.8rem); margin-bottom: 1.1rem; }
 .col p { max-width: 27em; }
 .lead { font-size: 1.2rem; }
@@ -130,7 +134,7 @@ main, .foot { position: relative; z-index: 2; }
 .bag-total { font: 400 1.45rem/1.1 var(--display); white-space: nowrap; }
 
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.6rem 2.5rem; padding: 2.5rem var(--side); background: var(--bg); border-top: 1px solid var(--rule); color: var(--soft); font-size: 0.92rem; }
-.foot-brand { font: 400 1.2rem/1.2 var(--display); color: var(--ink); }
+.foot-brand img { width: 8rem; }
 .has-bag .foot { padding-bottom: 8rem; }
 
 /* O texto de cada cena entra uma vez, junto com o filme. */
@@ -150,7 +154,8 @@ main, .foot { position: relative; z-index: 2; }
      Desce só até o pé do .stage: mais que isso ele cobre o topo da seção seguinte. */
   .col::before { content: ""; position: absolute; z-index: -1; inset: -3rem calc(var(--side) * -1) calc(var(--foot) * -1); background: linear-gradient(rgba(var(--scrim), 0), rgba(var(--scrim), 0.92) 3rem); pointer-events: none; }
   .hero .col::before { top: -1.2rem; background: linear-gradient(rgba(var(--scrim), 0), rgba(var(--scrim), 0.92) 1.2rem); }
-  .col h1 { font-size: clamp(2.9rem, 14.5vw, 4.2rem); margin-bottom: 0.8rem; }
+  .col h1 { margin-bottom: 1rem; }
+  .col h1 img { width: min(74vw, 20rem); }
   .col h2 { font-size: clamp(1.9rem, 8.4vw, 2.6rem); margin-bottom: 0.7rem; }
   .lead { font-size: 1.06rem; }
   .col > .btn, .col [data-buy] { margin-top: 1.1rem; }

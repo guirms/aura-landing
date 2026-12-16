@@ -11,6 +11,7 @@ startShop();
 
 const canvas = document.getElementById("film");
 const veil = document.getElementById("veil");
+const hero = document.getElementById("topo");
 const veilBar = document.getElementById("veil-bar");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let veilGone = false;
@@ -98,6 +99,7 @@ function onScroll(y) {
   scrollY = y;
   film.setTarget(frameAt(y));
   document.body.classList.toggle("scrolled", y > 24);
+  document.body.classList.toggle("past-hero", y > hero.offsetHeight - innerHeight * 0.6);
 }
 
 // Véu de carregamento: sai quando o esqueleto do filme chegou (ou depois de 10 s, para nunca
