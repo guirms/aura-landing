@@ -125,9 +125,18 @@ main, .foot { position: relative; z-index: 2; }
 
 /* ── foto do creme (depois da loja) ── */
 /* A largura da foto respeita a altura da janela: inteira na tela, sem cortar o rosto nem o tubo. */
+/* O fundo é a luz dourada do cabelo dela: mais forte atrás da foto, sumindo para o lado do texto.
+   Em cima e embaixo ele volta ao branco da página, para não marcar uma linha com a loja e o rodapé. */
 .model {
+  --honey: 201, 146, 82; /* meio da mecha do cabelo, medido na foto */
+  --honey-light: 238, 201, 140; /* reflexo do cabelo */
   display: grid; grid-template-columns: auto minmax(0, 30rem); justify-content: center; align-items: center; gap: clamp(2.5rem, 6vw, 6rem);
-  padding: 4rem var(--side) 7rem; background: var(--bg);
+  padding: 4rem var(--side) 7rem;
+  background:
+    linear-gradient(rgb(var(--scrim)), rgba(var(--scrim), 0) 7rem, rgba(var(--scrim), 0) calc(100% - 7rem), rgb(var(--scrim))),
+    radial-gradient(62rem 42rem at 30% 45%, rgba(var(--honey-light), 0.75), rgba(var(--honey-light), 0) 70%),
+    linear-gradient(100deg, rgba(var(--honey), 0.5), rgba(var(--honey-light), 0.38) 45%, rgba(var(--honey-light), 0) 88%),
+    var(--bg);
 }
 .model figure { width: min(37rem, 44vw, 67svh); aspect-ratio: 1122 / 1402; }
 .model img { width: 100%; height: 100%; border-radius: 6px; }
@@ -202,10 +211,11 @@ main, .foot { position: relative; z-index: 2; }
   .others .glow { height: 13rem; }
 
   /* No celular a foto vai de ponta a ponta, com o texto embaixo. */
-  .model { display: block; padding: 0 0 3.5rem; }
+  .model { display: block; padding: 0; background: var(--bg); }
   .model figure { width: 100%; }
   .model img { border-radius: 0; }
-  .model > div { padding: 1.8rem var(--side) 0; }
+  /* Aqui a luz dourada nasce colada na foto e desce atrás do texto até sumir antes do rodapé. */
+  .model > div { padding: 1.8rem var(--side) 3.5rem; background: linear-gradient(rgba(var(--honey-light), 0.8), rgba(var(--honey), 0.3) 50%, rgba(var(--honey), 0)); }
   .model h2 { font-size: clamp(1.9rem, 8.4vw, 2.6rem); margin-bottom: 0.7rem; }
   .model p:not(.line) { max-width: none; }
   .model .line { justify-content: space-between; margin-top: 0.4rem; }
