@@ -126,7 +126,7 @@ main, .foot { position: relative; z-index: 2; }
 /* ── foto do creme (depois da loja) ── */
 /* A largura da foto respeita a altura da janela: inteira na tela, sem cortar o rosto nem o tubo. */
 .model {
-  display: grid; grid-template-columns: auto minmax(0, 28rem); justify-content: center; align-items: center; gap: clamp(2.5rem, 6vw, 6rem);
+  display: grid; grid-template-columns: auto minmax(0, 30rem); justify-content: center; align-items: center; gap: clamp(2.5rem, 6vw, 6rem);
   padding: 4rem var(--side) 7rem; background: var(--bg);
 }
 .model figure { width: min(37rem, 44vw, 67svh); aspect-ratio: 1122 / 1402; }
